@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ruta TEC  — Prototipo Interactivo 3D &amp; Mapa Oficial de Querétaro (ITQ Campus Centro)</title>
+  <title>Ruta Tec — Prototipo Interactivo 3D &amp; Mapa Oficial de Querétaro (TecNM Campus Querétaro)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -34,7 +34,7 @@
       animation: pulseRing 2s infinite;
     }
     @keyframes pulseRing {
-      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.7); }
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.75); }
       70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(249, 115, 22, 0); }
       100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
     }
@@ -46,17 +46,6 @@
     }
     .leaflet-popup-tip {
       background: #0f172a;
-    }
-    .gmaps-label {
-      background: rgba(15, 23, 42, 0.9);
-      color: #f8fafc;
-      border: 1px solid rgba(255,255,255,0.2);
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.45);
     }
   </style>
 </head>
@@ -70,10 +59,10 @@
       </div>
       <div>
         <div class="flex items-center gap-2">
-          <h1 class="text-base md:text-lg font-extrabold tracking-tight text-white">Ruta TEC</h1>
+          <h1 class="text-base md:text-lg font-extrabold tracking-tight text-white">Ruta Tec</h1>
           <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/30">Prototipo Piloto 2027</span>
         </div>
-        <p class="text-xs text-slate-400">Evolución de RutaTec · Equipo 2 (GEF-0919) · ITQ Campus Centro</p>
+        <p class="text-xs text-slate-400">TecNM Campus Querétaro (Entrada Av. Tecnológico / Mariano Escobedo) · Equipo 2</p>
       </div>
     </div>
 
@@ -91,9 +80,9 @@
     </nav>
   </header>
 
-  <!-- Banner de Estado de Evidencia (Fiel al Plan de Mercadotecnia) -->
+  <!-- Banner de Estado de Evidencia -->
   <div class="bg-amber-950/50 border-b border-amber-500/20 px-4 py-1.5 text-center text-[11px] text-amber-200/90">
-    <strong>Aviso de Prototipo (Plan Final Equipo 2):</strong> Representación ilustrativa de prueba de servicio (n = 8). Operación sujeta a decisión <em>Go/No-Go</em> (enero 2027), permiso AMEQ y constancia escrita del ITQ para uso de imagen institucional.
+    <strong>Prototipo Interactivo Ruta Tec:</strong> Trazado directo hasta el acceso principal del <strong>Tecnológico Nacional de México Campus Querétaro</strong> (Av. Tecnológico esq. Gral. Mariano Escobedo).
   </div>
 
   <!-- VISTA 1: MAPA INTERACTIVO ESTILO GOOGLE MAPS EN ESPAÑOL -->
@@ -102,20 +91,20 @@
     <aside class="lg:col-span-4 flex flex-col gap-4">
       <div class="glass-panel rounded-2xl p-4">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-orange-400">3 Corredores Piloto · ITQ Campus Centro</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-orange-400">3 Corredores Directos · Entrada TecNM</span>
           <span class="text-[11px] text-slate-400">20 pax / van</span>
         </div>
         <p class="text-xs text-slate-300 leading-relaxed mb-3">
-          Selecciona un corredor para animar el camioncito con el zorrito sobre las avenidas reales de Querétaro o visualiza las 3 rutas directas simultáneamente.
+          Todas las rutas llegan exactamente a la <strong>puerta principal del Tecnológico Nacional de México Campus Querétaro</strong> sobre Av. Tecnológico esq. Mariano Escobedo.
         </p>
 
         <!-- Botón Todas las Rutas -->
         <button onclick="selectRoute('all')" id="card-route-all" class="w-full text-left p-3 rounded-xl border border-orange-500 bg-orange-500/15 mb-2.5 transition">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-white">🌐 Ver las 3 Rutas Piloto Simultáneas</span>
+            <span class="text-xs font-extrabold text-white">🌐 Ver las 3 Rutas Tec Simultáneas</span>
             <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">12 viajes/día</span>
           </div>
-          <p class="text-[11px] text-slate-300 mt-1">Zaragoza/Alameda · 5 de Febrero · Universidad/Corregidora → Av. Tecnológico</p>
+          <p class="text-[11px] text-slate-300 mt-1">Zaragoza/Alameda · 5 de Febrero · Universidad/Corregidora → Entrada TecNM</p>
         </button>
 
         <!-- Tarjetas Individuales de Ruta -->
@@ -126,7 +115,7 @@
               <span class="text-[11px] font-semibold text-slate-300">12–15 min</span>
             </div>
             <p class="text-[11px] text-slate-400 mt-1">Salidas: <strong>6:30 y 7:30 AM</strong> · Retornos: 2:10 y 7:10 PM</p>
-            <p class="text-[10px] text-slate-500 mt-0.5">Trayecto: Nodo Alameda → Av. Ignacio Zaragoza → Av. Tecnológico → ITQ</p>
+            <p class="text-[10px] text-slate-500 mt-0.5">Trayecto: Alameda → Av. Zaragoza → Av. Tecnológico → Entrada TecNM</p>
           </button>
 
           <button onclick="selectRoute('r2')" id="card-route-r2" class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:border-emerald-500/60 transition">
@@ -135,7 +124,7 @@
               <span class="text-[11px] font-semibold text-slate-300">15–20 min</span>
             </div>
             <p class="text-[11px] text-slate-400 mt-1">Salidas: <strong>6:20 y 7:20 AM</strong> · Retornos: 2:10 y 7:10 PM</p>
-            <p class="text-[10px] text-slate-500 mt-0.5">Trayecto: Nodo 5 de Febrero → Av. Universidad → Av. Tecnológico → ITQ</p>
+            <p class="text-[10px] text-slate-500 mt-0.5">Trayecto: 5 de Febrero → Av. Universidad → Av. Tecnológico → Entrada TecNM</p>
           </button>
 
           <button onclick="selectRoute('r3')" id="card-route-r3" class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:border-sky-500/60 transition">
@@ -144,7 +133,7 @@
               <span class="text-[11px] font-semibold text-slate-300">10–12 min</span>
             </div>
             <p class="text-[11px] text-slate-400 mt-1">Salidas: <strong>6:35 y 7:35 AM</strong> · Retornos: 2:10 y 7:10 PM</p>
-            <p class="text-[10px] text-slate-500 mt-0.5">Trayecto: Nodo Corregidora → Av. Universidad → Av. Tecnológico → ITQ</p>
+            <p class="text-[10px] text-slate-500 mt-0.5">Trayecto: Corregidora → Av. Universidad → Av. Tecnológico → Entrada TecNM</p>
           </button>
         </div>
       </div>
@@ -152,7 +141,7 @@
       <!-- Controles de Simulación Vial y Tarifas -->
       <div class="glass-panel rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-white">Simulación en Vialidades Reales</span>
+          <span class="text-xs font-bold text-white">Simulación hacia Entrada TecNM</span>
           <button onclick="toggleAnimation()" id="btn-anim" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white transition">
             ⏸ Pausar Van
           </button>
@@ -197,9 +186,9 @@
           <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-orange-500 inline-block"></span> R1 Zaragoza</span>
           <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> R2 5 de Febrero</span>
           <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-sky-500 inline-block"></span> R3 Universidad</span>
-          <span class="flex items-center gap-1">🦊🚐 Unidad en tránsito directo</span>
+          <span class="flex items-center gap-1">🦊🚐 Unidad Ruta Tec</span>
         </div>
-        <span class="text-slate-400">Círculo punteado = Radio peatonal ≤ 15 min al nodo</span>
+        <span class="text-slate-400">Destino final: Entrada Principal TecNM Campus Querétaro</span>
       </div>
     </section>
   </main>
@@ -208,10 +197,10 @@
   <main id="view-3d" class="hidden flex-1 p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
     <aside class="lg:col-span-4 flex flex-col gap-4">
       <div class="glass-panel rounded-2xl p-4 space-y-3">
-        <span class="text-xs font-bold uppercase tracking-wider text-orange-400">Prototipo Industrial 3D · Unidad Ejecutiva</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-orange-400">Prototipo Industrial 3D · Unidad Ruta Tec</span>
         <h2 class="text-lg font-extrabold text-white">Camioncito 20 Pasajeros con Zorrito Naranja</h2>
         <p class="text-xs text-slate-300 leading-relaxed">
-          Arrastra con el mouse o dedo para rotar 360° y usa la rueda/pellizco para acercarte al diseño del zorrito 3D sobre la cabina y los gráficos laterales de <strong>RutaDirecta Qro</strong>.
+          Arrastra con el mouse o dedo para rotar 360° y usa el zoom para apreciar al zorrito naranja 3D sobre la cabina y la rotulación oficial de <strong>Ruta Tec</strong>.
         </p>
 
         <div class="grid grid-cols-2 gap-2 pt-1">
@@ -219,7 +208,7 @@
             🦊 Estudio Camioncito 3D
           </button>
           <button onclick="set3DMode('city')" id="btn-3d-city" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white text-xs font-bold">
-            🏙️ Recorrido Querétaro
+            🏙️ Llegada al TecNM
           </button>
         </div>
 
@@ -254,7 +243,7 @@
             🦊 Primer Plano Zorrito
           </button>
           <button onclick="focusCamera('side')" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-left">
-            🚐 Costado &amp; Rotulación
+            🚐 Costado &amp; Ruta Tec
           </button>
           <button onclick="focusCamera('interior')" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-left">
             💺 Cabina 20 Lugares
@@ -268,27 +257,27 @@
 
     <section class="lg:col-span-8 glass-panel rounded-2xl p-2 relative overflow-hidden min-h-[540px]" id="canvas-3d-container">
       <div class="absolute top-4 left-4 z-20 bg-slate-950/80 backdrop-blur px-3 py-1.5 rounded-xl border border-slate-800 text-xs">
-        <span class="font-bold text-orange-400">🦊 Unidad Piloto RD-01</span> · Capacidad: <span id="occ-label" class="font-bold text-emerald-400">17 / 20 asientos reservados (85%)</span>
+        <span class="font-bold text-orange-400">🦊 Unidad Ruta Tec #01</span> · Capacidad: <span id="occ-label" class="font-bold text-emerald-400">17 / 20 asientos reservados (85%)</span>
       </div>
     </section>
   </main>
 
-  <!-- VISTA 3: SIMULADOR DE WHATSAPP & PASE QR (SECCIÓN 3.4) -->
+  <!-- VISTA 3: SIMULADOR DE WHATSAPP & PASE QR -->
   <main id="view-whatsapp" class="hidden flex-1 p-4 md:p-6 max-w-5xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
     <!-- Chat Simulado -->
     <div class="glass-panel rounded-2xl overflow-hidden border border-slate-700 shadow-2xl">
       <div class="bg-emerald-800 px-4 py-3 flex items-center gap-3">
         <div class="w-9 h-9 rounded-full bg-orange-500 flex items-center justify-center text-lg font-bold">🦊</div>
         <div>
-          <div class="text-sm font-bold text-white">Ruta TEC (Bot Prototipo)</div>
-          <div class="text-[11px] text-emerald-200">En línea · Prueba de servicio Sec. 3.4</div>
+          <div class="text-sm font-bold text-white">Ruta Tec (Bot Prototipo)</div>
+          <div class="text-[11px] text-emerald-200">En línea · Directo a Entrada TecNM Querétaro</div>
         </div>
       </div>
 
       <div id="chat-messages" class="p-4 space-y-3 bg-slate-950/90 min-h-[340px] max-h-[400px] overflow-y-auto text-xs">
         <div class="bg-slate-800 text-slate-100 p-3 rounded-2xl rounded-tl-none max-w-[85%]">
-          Hola 👋 Soy <strong>Ruta TEC Qro</strong> (prototipo).<br><br>
-          Elige tu nodo de abordaje hacia el <strong>ITQ Campus Centro</strong>:<br>
+          Hola 👋 Soy <strong>Ruta Tec</strong> (prototipo).<br><br>
+          Elige tu nodo de abordaje hacia la <strong>Entrada Principal del Tecnológico Nacional de México Campus Querétaro</strong>:<br>
           <strong>1:</strong> Av. Zaragoza / Alameda Hidalgo<br>
           <strong>2:</strong> Av. 5 de Febrero (Epigmenio González)<br>
           <strong>3:</strong> Av. Universidad / Corregidora
@@ -304,13 +293,13 @@
 
     <!-- Pase Digital QR Generado -->
     <div class="glass-panel rounded-2xl p-6 flex flex-col items-center text-center border border-orange-500/30">
-      <span class="text-[11px] uppercase font-bold tracking-widest text-orange-400 mb-1">Pase de Abordaje Digital (Muestra)</span>
+      <span class="text-[11px] uppercase font-bold tracking-widest text-orange-400 mb-1">Pase de Abordaje Digital · Ruta Tec</span>
       <h3 class="text-xl font-extrabold text-white mb-4">Credencial + QR de Acceso</h3>
 
       <div id="qr-ticket" class="w-full max-w-xs bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-700 rounded-2xl p-5 shadow-xl">
         <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
           <span class="text-xs font-extrabold text-orange-400">🦊 RUTA TEC</span>
-          <span id="ticket-code" class="text-xs font-mono bg-orange-500/20 text-orange-300 px-2 py-0.5 rounded">RD-0001</span>
+          <span id="ticket-code" class="text-xs font-mono bg-orange-500/20 text-orange-300 px-2 py-0.5 rounded">RT-0001</span>
         </div>
         <div class="my-3 flex justify-center">
           <svg width="130" height="130" viewBox="0 0 100 100" class="bg-white p-2 rounded-xl">
@@ -326,7 +315,7 @@
             <rect x="38" y="12" width="8" height="8" fill="#0f172a"/>
             <rect x="50" y="20" width="10" height="10" fill="#f97316"/>
             <rect x="38" y="38" width="24" height="24" rx="4" fill="#f97316"/>
-            <text x="50" y="54" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">RD</text>
+            <text x="50" y="54" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">RT</text>
             <rect x="12" y="42" width="14" height="8" fill="#0f172a"/>
             <rect x="72" y="45" width="16" height="8" fill="#0f172a"/>
             <rect x="42" y="72" width="12" height="18" fill="#0f172a"/>
@@ -337,11 +326,11 @@
           <div class="flex justify-between"><span class="text-slate-400">Corredor:</span><span id="ticket-route" class="font-bold text-white">Por seleccionar</span></div>
           <div class="flex justify-between"><span class="text-slate-400">Horario:</span><span id="ticket-time" class="font-bold text-emerald-400">--:-- AM</span></div>
           <div class="flex justify-between"><span class="text-slate-400">Asiento:</span><span id="ticket-seat" class="font-bold text-orange-400">Lugar #07 (Reservado)</span></div>
-          <div class="flex justify-between"><span class="text-slate-400">Destino:</span><span class="font-bold text-white">ITQ Campus Centro</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Descenso:</span><span class="font-bold text-white">Entrada TecNM Qro</span></div>
         </div>
       </div>
       <p class="text-[11px] text-slate-400 mt-3 max-w-xs">
-        Cancelación con ≥ 12 h genera crédito. Tarifa de prueba: $40 viaje sencillo / $370 abono semanal (10 viajes).
+        Descenso directo en Av. Tecnológico esq. Gral. Mariano Escobedo (Puerta Principal TecNM Campus Querétaro).
       </p>
     </div>
   </main>
@@ -367,7 +356,8 @@
     // ==========================================
     // 2. MAPA GOOGLE MAPS EN ESPAÑOL (QUERÉTARO)
     // ==========================================
-    const ITQ_CENTER = [20.5934, -100.4055]; // ITQ Campus Centro (Av. Tecnológico)
+    // Coordenadas exactas del TecNM Campus Querétaro (ITQ) indicadas: 20.5934, -100.4055
+    const TECNM_ENTRANCE = [20.5934, -100.4055];
 
     const ROUTES = {
       r1: {
@@ -380,16 +370,17 @@
         stops: [
           { coords: [20.5876, -100.3916], label: '🚏 Nodo Abordaje: Alameda Hidalgo (Av. Zaragoza)' },
           { coords: [20.5858, -100.4015], label: '📍 Paso directo: Av. Ignacio Zaragoza / Ezequiel Montes' },
-          { coords: [20.5885, -100.4092], label: '📍 Incorporación: Av. Tecnológico Sur' }
+          { coords: [20.5852, -100.4086], label: '📍 Vuelta hacia Av. Tecnológico Norte' },
+          { coords: [20.5924, -100.4094], label: '📍 Acceso: Av. Tecnológico → Entrada ITQ (TecNM)' }
         ],
         path: [
           [20.5876, -100.3916],
           [20.5870, -100.3955],
           [20.5862, -100.3995],
           [20.5856, -100.4038],
-          [20.5852, -100.4084],UNT
-          [20.5882, -100.4094],
-          [20.5904, -100.4049],
+          [20.5852, -100.4086],
+          [20.5888, -100.4090],
+          [20.5924, -100.4094],
           [20.5934, -100.4055]
         ]
       },
@@ -402,16 +393,17 @@
         time: '15–20 min directo',
         stops: [
           { coords: [20.6105, -100.4165], label: '🚏 Nodo Abordaje: Av. 5 de Febrero (Epigmenio González)' },
-          { coords: [20.6015, -100.4148], label: '📍 Paso directo: Av. 5 de Febrero / Centro Universitario' },
-          { coords: [20.5982, -100.4106], label: '📍 Incorporación: Av. Universidad / Av. Tecnológico' }
+          { coords: [20.6015, -100.4148], label: '📍 Paso directo: Av. 5 de Febrero' },
+          { coords: [20.5979, -100.4100], label: '📍 Incorporación: Av. Universidad → Av. Tecnológico' },
+          { coords: [20.5938, -100.4095], label: '📍 Acceso: Entrada ITQ (TecNM Campus Querétaro)' }
         ],
         path: [
           [20.6105, -100.4165],
           [20.6065, -100.4158],
           [20.6020, -100.4150],
           [20.5978, -100.4142],
-          [20.5981, -100.4105],
-          [20.5954, -100.4076],
+          [20.5979, -100.4100],
+          [20.5938, -100.4095],
           [20.5934, -100.4055]
         ]
       },
@@ -424,36 +416,37 @@
         time: '10–12 min directo',
         stops: [
           { coords: [20.5998, -100.3910], label: '🚏 Nodo Abordaje: Av. Universidad / Corregidora' },
-          { coords: [20.5992, -100.3988], label: '📍 Paso directo: Av. Universidad / Antigua Estación del Tren' },
-          { coords: [20.5982, -100.4065], label: '📍 Paso directo: Av. Universidad / Jardín Guerrero' }
+          { coords: [20.5992, -100.3988], label: '📍 Paso directo: Av. Universidad / Antigua Estación' },
+          { coords: [20.5982, -100.4065], label: '📍 Paso directo: Av. Universidad' },
+          { coords: [20.5938, -100.4095], label: '📍 Acceso: Av. Tecnológico → Entrada ITQ (TecNM)' }
         ],
         path: [
           [20.5998, -100.3910],
           [20.5995, -100.3955],
           [20.5991, -100.4005],
           [20.5985, -100.4055],
-          [20.5980, -100.4103],
-          [20.5948, -100.4090],
+          [20.5979, -100.4100],
+          [20.5938, -100.4095],
           [20.5934, -100.4055]
         ]
       }
     };
 
-    const map = L.map('map', { zoomControl: true }).setView([20.5965, -100.4035], 14);
+    const map = L.map('map', { zoomControl: true }).setView([20.5955, -100.4035], 14);
 
     // Capas Google Maps oficiales en español (hl=es&gl=MX)
     const layers = {
       google_road: L.tileLayer('https://mt1.google.com/vt/lyrs=m&hl=es&gl=MX&x={x}&y={y}&z={z}', {
         maxZoom: 20,
-        attribution: 'Map data ©2026 Google · RutaDirecta Qro'
+        attribution: 'Map data ©2026 Google · Ruta Tec'
       }),
       google_dark: L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
         maxZoom: 20,
-        attribution: '© OpenStreetMap · © CARTO · RutaDirecta Qro'
+        attribution: '© OpenStreetMap · © CARTO · Ruta Tec'
       }),
       google_hybrid: L.tileLayer('https://mt1.google.com/vt/lyrs=y&hl=es&gl=MX&x={x}&y={y}&z={z}', {
         maxZoom: 20,
-        attribution: 'Map data ©2026 Google Satélite · RutaDirecta Qro'
+        attribution: 'Map data ©2026 Google Satélite · Ruta Tec'
       })
     };
 
@@ -472,17 +465,17 @@
       });
     }
 
-    // Marcador Destino: ITQ Campus Centro
+    // Marcador Destino Exacto: Entrada Principal TecNM Campus Querétaro
     const itqIcon = L.divIcon({
       className: '',
       html: `<div class="pulse-ring px-3 py-1.5 rounded-full bg-slate-950 border-2 border-orange-500 text-white text-xs font-extrabold shadow-xl flex items-center gap-1.5 whitespace-nowrap">
-               🎓 ITQ Campus Centro
+               🎓 Entrada TecNM Campus Querétaro
              </div>`,
-      iconSize: [165, 34],
-      iconAnchor: [82, 17]
+      iconSize: [225, 34],
+      iconAnchor: [112, 17]
     });
-    L.marker(ITQ_CENTER, { icon: itqIcon }).addTo(map)
-      .bindPopup('<strong>Instituto Tecnológico de Querétaro (Campus Centro)</strong><br>Av. Tecnológico s/n · Destino final sin paradas intermedias.');
+    L.marker(TECNM_ENTRANCE, { icon: itqIcon, zIndexOffset: 1200 }).addTo(map)
+      .bindPopup('<strong>Entrada Principal — Tecnológico Nacional de México Campus Querétaro</strong><br>Av. Tecnológico s/n esq. Gral. Mariano Escobedo, Centro Histórico.<br><em>Punto exacto de descenso y abordaje de retorno de Ruta Tec.</em>');
 
     // Dibujar las 3 rutas y paradas
     const routeLayers = {};
@@ -500,7 +493,7 @@
       // Línea principal del corredor
       L.polyline(r.path, { color: r.color, weight: 5.5, opacity: 0.95 }).addTo(group);
 
-      // Radio peatonal <= 15 min (~1,100 m)
+      // Radio peatonal <= 15 min
       L.circle(r.node, {
         radius: 950,
         color: r.color,
@@ -525,7 +518,7 @@
           .bindPopup(`<strong>${st.label}</strong><br>${r.name}<br>Horario: ${r.schedule}`);
       });
 
-      // Marcador animado de la Van con Zorrito
+      // Marcador animado de la Van Ruta Tec con Zorrito
       const vanIcon = L.divIcon({
         className: '',
         html: `<div style="border-color:${r.color}" class="px-2 py-1 rounded-full bg-slate-950 border-2 text-xs font-extrabold text-white shadow-xl flex items-center gap-1 whitespace-nowrap">
@@ -560,7 +553,7 @@
       });
 
       if (mode === 'all') {
-        map.flyTo([20.5965, -100.4035], 14);
+        map.flyTo([20.5955, -100.4035], 14);
       } else {
         const bounds = L.latLngBounds(ROUTES[mode].path);
         map.flyToBounds(bounds, { padding: [50, 50] });
@@ -610,11 +603,11 @@
       canvas.height = 512;
       const ctx = canvas.getContext('2d');
 
-      // Fondo blanco ejecutivo con franja naranja y azul marino
+      // Fondo blanco ejecutivo
       ctx.fillStyle = '#f8fafc';
       ctx.fillRect(0, 0, 1024, 512);
 
-      // Franja inferior azul marino
+      // Franja inferior azul marino institucional
       ctx.fillStyle = '#0f172a';
       ctx.fillRect(0, 390, 1024, 122);
 
@@ -628,10 +621,9 @@
       ctx.closePath();
       ctx.fill();
 
-      // Dibujo ilustrado del Zorrito en el costado
+      // Ilustración del Zorrito en el costado
       ctx.save();
-      ctx.translate(185, 225);
-      // Cabeza zorrito
+      ctx.translate(200, 225);
       ctx.fillStyle = '#ea580c';
       ctx.beginPath();
       ctx.moveTo(-75, -35);
@@ -673,20 +665,20 @@
       ctx.fill();
       ctx.restore();
 
-      // Tipografía RutaDirecta Qro
+      // Tipografía RUTA TEC
       ctx.fillStyle = '#0f172a';
-      ctx.font = '900 66px sans-serif';
-      ctx.fillText('RutaDirecta', 310, 220);
+      ctx.font = '900 84px sans-serif';
+      ctx.fillText('RUTA', 330, 225);
       ctx.fillStyle = '#f97316';
-      ctx.fillText('Qro', 705, 220);
+      ctx.fillText('TEC', 580, 225);
 
       ctx.fillStyle = '#475569';
-      ctx.font = '700 28px sans-serif';
-      ctx.fillText('TRANSPORTE DIRECTO · 20 LUGARES RESERVADOS', 312, 270);
+      ctx.font = '700 26px sans-serif';
+      ctx.fillText('TRANSPORTE DIRECTO · 20 LUGARES RESERVADOS', 332, 275);
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = '700 24px sans-serif';
-      ctx.fillText('PILOTO ITQ CAMPUS CENTRO · QUERÉTARO', 312, 455);
+      ctx.font = '700 22px sans-serif';
+      ctx.fillText('TECNM CAMPUS QUERÉTARO · ENTRADA AV. TECNOLÓGICO', 332, 455);
 
       const tex = new THREE.CanvasTexture(canvas);
       tex.needsUpdate = true;
@@ -702,7 +694,6 @@
       ctx.fillStyle = '#111827';
       ctx.fillRect(0, 0, 1024, 1024);
 
-      // Manzanas urbanas
       ctx.fillStyle = '#1e293b';
       for (let x = 40; x < 980; x += 90) {
         for (let y = 40; y < 980; y += 90) {
@@ -710,21 +701,20 @@
         }
       }
 
-      // Avenidas principales en verde esmeralda estilo Google Maps Nav
       ctx.strokeStyle = '#10b981';
       ctx.lineWidth = 22;
       ctx.beginPath();
-      ctx.moveTo(180, 0); ctx.lineTo(240, 1024); // Av. 5 de Febrero
-      ctx.moveTo(0, 340); ctx.lineTo(1024, 310); // Av. Universidad
-      ctx.moveTo(0, 740); ctx.lineTo(1024, 710); // Av. Zaragoza
-      ctx.moveTo(540, 0); ctx.lineTo(540, 1024); // Av. Tecnológico
+      ctx.moveTo(180, 0); ctx.lineTo(240, 1024);
+      ctx.moveTo(0, 340); ctx.lineTo(1024, 310);
+      ctx.moveTo(0, 740); ctx.lineTo(1024, 710);
+      ctx.moveTo(540, 0); ctx.lineTo(540, 1024);
       ctx.stroke();
 
       ctx.fillStyle = '#f8fafc';
       ctx.font = 'bold 24px sans-serif';
       ctx.fillText('AV. 5 DE FEBRERO', 60, 180);
       ctx.fillText('AV. UNIVERSIDAD', 600, 290);
-      ctx.fillText('AV. TECNOLÓGICO · ITQ', 565, 520);
+      ctx.fillText('ENTRADA TECNM CAMPUS QRO', 565, 520);
       ctx.fillText('AV. ZARAGOZA / ALAMEDA', 600, 690);
 
       return new THREE.CanvasTexture(canvas);
@@ -736,24 +726,20 @@
       const whiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 });
       const darkMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.2 });
 
-      // Cuerpo sentado
       const body = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.65, 16), orangeMat);
       body.position.y = 0.32;
       fox.add(body);
 
-      // Pecho blanco
       const chest = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 16), whiteMat);
       chest.position.set(0, 0.3, 0.16);
       chest.scale.set(0.8, 1.1, 0.6);
       fox.add(chest);
 
-      // Cabeza
       const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 20, 20), orangeMat);
       head.position.set(0, 0.72, 0.05);
       head.scale.set(1.15, 0.95, 1.0);
       fox.add(head);
 
-      // Mejillas blancas
       const cheekL = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 14), whiteMat);
       cheekL.position.set(-0.18, 0.65, 0.22);
       fox.add(cheekL);
@@ -761,7 +747,6 @@
       cheekR.position.x = 0.18;
       fox.add(cheekR);
 
-      // Hocico y nariz
       const snout = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.26, 14), whiteMat);
       snout.rotation.x = Math.PI / 2;
       snout.position.set(0, 0.66, 0.36);
@@ -771,7 +756,6 @@
       nose.position.set(0, 0.67, 0.49);
       fox.add(nose);
 
-      // Ojos expresivos
       const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.042, 12, 12), darkMat);
       eyeL.position.set(-0.13, 0.76, 0.31);
       fox.add(eyeL);
@@ -779,7 +763,6 @@
       eyeR.position.x = 0.13;
       fox.add(eyeR);
 
-      // Orejas puntiagudas con puntas negras
       [-0.2, 0.2].forEach(xPos => {
         const ear = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.34, 12), orangeMat);
         ear.position.set(xPos, 1.04, 0.02);
@@ -792,7 +775,6 @@
         fox.add(tip);
       });
 
-      // Cola esponjada con punta blanca
       const tail = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 16), orangeMat);
       tail.position.set(0, 0.24, -0.34);
       tail.scale.set(0.85, 0.85, 1.5);
@@ -830,7 +812,6 @@
       controls.enableDamping = true;
       controls.target.set(0, 1.2, 0);
 
-      // Iluminación de estudio automotriz
       const ambient = new THREE.AmbientLight(0xffffff, 0.65);
       scene.add(ambient);
 
@@ -843,7 +824,6 @@
       rimLight.position.set(-6, 5, -6);
       scene.add(rimLight);
 
-      // Plataforma Estudio Giratoria
       studioPlatform = new THREE.Group();
       const disc = new THREE.Mesh(
         new THREE.CylinderGeometry(4.4, 4.6, 0.25, 48),
@@ -861,7 +841,6 @@
       studioPlatform.add(ring);
       scene.add(studioPlatform);
 
-      // Escenario Ciudad Querétaro (oculto en modo estudio)
       cityGroup = new THREE.Group();
       cityGroup.visible = false;
       const ground = new THREE.Mesh(
@@ -872,7 +851,6 @@
       cityGroup.add(ground);
       scene.add(cityGroup);
 
-      // Grupo Camioncito Ejecutivo 20 Pasajeros
       vanGroup = new THREE.Group();
 
       const sideTex = createSideLiveryTexture();
@@ -890,19 +868,16 @@
         opacity: 1
       });
 
-      // Carrocería principal
       const cabinMats = [bodyMat, bodyMat, bodyMat, bodyMat, sideMat, sideMat];
       const mainBody = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.85, 2.2), cabinMats);
       mainBody.position.set(-0.2, 1.45, 0);
       mainBody.castShadow = true;
       vanGroup.add(mainBody);
 
-      // Trompa / Cofre aerodinámico
       const hood = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.15, 2.15), bodyMat);
       hood.position.set(2.85, 1.1, 0);
       vanGroup.add(hood);
 
-      // Parabrisas y ventanas polarizadas
       glassMat = new THREE.MeshStandardMaterial({
         color: 0x0f172a,
         roughness: 0.1,
@@ -919,7 +894,6 @@
       sideWinL.position.set(-0.25, 1.85, 0);
       vanGroup.add(sideWinL);
 
-      // Letrero LED superior de Ruta
       const ledSign = new THREE.Mesh(
         new THREE.BoxGeometry(0.12, 0.26, 1.4),
         new THREE.MeshBasicMaterial({ color: 0xf97316 })
@@ -927,7 +901,6 @@
       ledSign.position.set(2.58, 2.38, 0);
       vanGroup.add(ledSign);
 
-      // 4 Llantas con rines deportivos
       const wheelGeo = new THREE.CylinderGeometry(0.46, 0.46, 0.34, 24);
       const tireMat = new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.7 });
       const rimMat = new THREE.MeshStandardMaterial({ color: 0xf97316, metalness: 0.7, roughness: 0.2 });
@@ -949,7 +922,6 @@
         vanGroup.add(wGroup);
       });
 
-      // Faros LED frontales
       const headLightMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
       [-0.75, 0.75].forEach(z => {
         const hl = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.2, 0.36), headLightMat);
@@ -957,7 +929,6 @@
         vanGroup.add(hl);
       });
 
-      // 20 Asientos interiores (10 filas x 2 columnas)
       const seatGeo = new THREE.BoxGeometry(0.36, 0.55, 0.45);
       for (let i = 0; i < 20; i++) {
         const row = Math.floor(i / 2);
@@ -1068,7 +1039,7 @@
       appendMsg(routeName, true);
       const [t1, t2] = times.split(' / ');
       setTimeout(() => {
-        appendMsg(`Salidas disponibles para <strong>${routeName}</strong>. Elige tu horario matutino hacia el ITQ Campus Centro:`);
+        appendMsg(`Salidas disponibles para <strong>${routeName}</strong>. Elige tu horario matutino directo a la entrada del TecNM Campus Querétaro:`);
         document.getElementById('chat-controls').innerHTML = `
           <button onclick="chooseTime('${t1}')" class="px-3 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold">⏰ ${t1}</button>
           <button onclick="chooseTime('${t2}')" class="px-3 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold">⏰ ${t2}</button>
@@ -1092,8 +1063,8 @@
       const seatNum = Math.floor(Math.random() * 18) + 1;
       const codeNum = String(Math.floor(Math.random() * 899) + 100);
       setTimeout(() => {
-        appendMsg(`🎉 <strong>¡Lugar apartado (simulación)!</strong><br>Presenta tu pase <strong>RD-0${codeNum}</strong> y credencial vigente al abordar la van con el zorrito naranja.`);
-        document.getElementById('ticket-code').textContent = `RD-0${codeNum}`;
+        appendMsg(`🎉 <strong>¡Lugar apartado (simulación)!</strong><br>Presenta tu pase <strong>RT-0${codeNum}</strong> y credencial vigente al abordar la unidad Ruta Tec con el zorrito naranja.`);
+        document.getElementById('ticket-code').textContent = `RT-0${codeNum}`;
         document.getElementById('ticket-route').textContent = selectedRouteText;
         document.getElementById('ticket-time').textContent = selectedScheduleText;
         document.getElementById('ticket-seat').textContent = `Lugar #${String(seatNum).padStart(2, '0')} (Reservado)`;
@@ -1106,8 +1077,8 @@
     function resetChat() {
       document.getElementById('chat-messages').innerHTML = `
         <div class="bg-slate-800 text-slate-100 p-3 rounded-2xl rounded-tl-none max-w-[85%]">
-          Hola 👋 Soy <strong>RutaDirecta Qro</strong> (prototipo).<br><br>
-          Elige tu nodo de abordaje hacia el <strong>ITQ Campus Centro</strong>:<br>
+          Hola 👋 Soy <strong>Ruta Tec</strong> (prototipo).<br><br>
+          Elige tu nodo de abordaje hacia la <strong>Entrada Principal del Tecnológico Nacional de México Campus Querétaro</strong>:<br>
           <strong>1:</strong> Av. Zaragoza / Alameda Hidalgo<br>
           <strong>2:</strong> Av. 5 de Febrero (Epigmenio González)<br>
           <strong>3:</strong> Av. Universidad / Corregidora
